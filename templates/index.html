@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>銘柄一覧と取引履歴</title>
+    <style>
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            margin-bottom: 40px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        thead th {
+            position: sticky;
+            top: 0;
+            background-color: #f2f2f2;
+        }
+        .name-cell {
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <h1>銘柄一覧と最新株価</h1>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>企業名＋配当月</th>
+                    <th>株価</th>
+                    <th>保有数</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in companies %}
+                    <tr>
+                        <td class="name-cell">
+                            {{ item.name }}<br><small>{{ item.exdiv }}</small>
+                        </td>
+                        <td>{{ item.price }}</td>
+                        <td>{{ item.num }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+<h2>取引履歴</h2>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>日付</th>
+                <th>銘柄</th>
+                <th>区分</th>
+                <th>数量</th>
+                <th>単価</th>
+                <th>金額</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trade in trades %}
+                <tr>
+                    <td>{{ trade.date }}</td>
+                    <td>{{ trade.name }}</td>
+                    <td>{{ trade.term }}</td>
+                    <td>{{ trade.num }}</td>
+                    <td>{{ trade.unit }}</td>
+                    <td>{{ trade.price }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
